@@ -7135,6 +7135,97 @@
           "type": "object",
           "properties": {
             "type": {
+              "const": "openfir"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "listen": {
+              "$ref": "#/$defs/IPAddress"
+            },
+            "listen_port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "bind_interface": {
+              "type": "string"
+            },
+            "routing_mark": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "reuse_addr": {
+              "type": "boolean"
+            },
+            "netns": {
+              "type": "string",
+              "x-tag-reference": "network_namespace"
+            },
+            "disable_tcp_keep_alive": {
+              "type": "boolean"
+            },
+            "tcp_keep_alive": {
+              "$ref": "#/$defs/Duration"
+            },
+            "tcp_keep_alive_interval": {
+              "$ref": "#/$defs/Duration"
+            },
+            "tcp_fast_open": {
+              "type": "boolean"
+            },
+            "tcp_multi_path": {
+              "type": "boolean"
+            },
+            "udp_fragment": {
+              "type": "boolean"
+            },
+            "udp_timeout": {
+              "$ref": "#/$defs/UDPTimeout"
+            },
+            "detour": {
+              "type": "string",
+              "x-tag-reference": "inbound"
+            },
+            "tls": {
+              "$ref": "#/$defs/InboundTLSOptions"
+            },
+            "users": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OpenFIRUser"
+              }
+            },
+            "transport": {
+              "$ref": "#/$defs/OpenFIRTransportOptions"
+            },
+            "max_sessions": {
+              "type": "integer"
+            },
+            "idle_timeout": {
+              "$ref": "#/$defs/Duration"
+            },
+            "multiplex": {
+              "$ref": "#/$defs/InboundMultiplexOptions"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
               "const": "redirect"
             },
             "tag": {
@@ -10897,6 +10988,86 @@
       },
       "additionalProperties": false
     },
+    "OpenFIRFECOptions": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "data_shards": {
+          "type": "integer"
+        },
+        "max_parity": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OpenFIRPacingOptions": {
+      "type": "object",
+      "properties": {
+        "initial_mbps": {
+          "type": "number"
+        },
+        "max_mbps": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OpenFIRTransportOptions": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "udp",
+            "tcp"
+          ]
+        },
+        "tcp_lanes": {
+          "type": "integer"
+        },
+        "udp_port": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "block_size": {
+          "type": "integer"
+        },
+        "udp_mtu": {
+          "type": "integer"
+        },
+        "fec": {
+          "$ref": "#/$defs/OpenFIRFECOptions"
+        },
+        "pacing": {
+          "$ref": "#/$defs/OpenFIRPacingOptions"
+        },
+        "udp_peer_binding": {
+          "type": "string",
+          "enum": [
+            "probe",
+            "control_ip"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "OpenFIRUser": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "OpenVPNControlWrapOptions": {
       "type": "object",
       "properties": {
@@ -12596,6 +12767,143 @@
             },
             "tls": {
               "$ref": "#/$defs/OutboundTLSOptions"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "openfir"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "detour": {
+              "type": "string",
+              "x-tag-reference": "outbound"
+            },
+            "bind_interface": {
+              "type": "string"
+            },
+            "inet4_bind_address": {
+              "$ref": "#/$defs/IPAddress"
+            },
+            "inet6_bind_address": {
+              "$ref": "#/$defs/IPAddress"
+            },
+            "bind_address_no_port": {
+              "type": "boolean"
+            },
+            "protect_path": {
+              "type": "string"
+            },
+            "routing_mark": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "reuse_addr": {
+              "type": "boolean"
+            },
+            "netns": {
+              "type": "string",
+              "x-tag-reference": "network_namespace"
+            },
+            "connect_timeout": {
+              "$ref": "#/$defs/Duration"
+            },
+            "tcp_fast_open": {
+              "type": "boolean"
+            },
+            "tcp_multi_path": {
+              "type": "boolean"
+            },
+            "disable_tcp_keep_alive": {
+              "type": "boolean"
+            },
+            "tcp_keep_alive": {
+              "$ref": "#/$defs/Duration"
+            },
+            "tcp_keep_alive_interval": {
+              "$ref": "#/$defs/Duration"
+            },
+            "udp_fragment": {
+              "type": "boolean"
+            },
+            "domain_resolver": {
+              "$ref": "#/$defs/DomainResolver"
+            },
+            "network_strategy": {
+              "type": "string",
+              "enum": [
+                "default",
+                "fallback",
+                "hybrid"
+              ]
+            },
+            "network_type": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/InterfaceType"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/InterfaceType"
+                  }
+                }
+              ]
+            },
+            "fallback_network_type": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/InterfaceType"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/InterfaceType"
+                  }
+                }
+              ]
+            },
+            "fallback_delay": {
+              "$ref": "#/$defs/Duration"
+            },
+            "server": {
+              "type": "string"
+            },
+            "server_port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "tls": {
+              "$ref": "#/$defs/OutboundTLSOptions"
+            },
+            "name": {
+              "type": "string"
+            },
+            "secret": {
+              "type": "string"
+            },
+            "transport": {
+              "$ref": "#/$defs/OpenFIRTransportOptions"
+            },
+            "multiplex": {
+              "$ref": "#/$defs/OutboundMultiplexOptions"
             }
           },
           "required": [
